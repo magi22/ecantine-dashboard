@@ -80,8 +80,6 @@ streamlit run app.py           # lance le tableau de bord
 └── requirements.txt
 ```
 
-Le reste des fichiers (`primer.md`, `claude.md`, `hindsight.md`, `obsidian.md`, `token_optimization.md`, `memory.sh`) sont des notes de travail.
-
 Contact : contact@ecantine.sn
 
 Projet de Mario-Giovani ADUAYI-AKUE (Phlorisse) — [GitHub](https://github.com/magi22) · [LinkedIn](https://www.linkedin.com/in/phlorisse)
