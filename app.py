@@ -638,7 +638,7 @@ with st.sidebar:
 
     st.markdown(f"<p class='ec-label'>Monte Carlo</p>", unsafe_allow_html=True)
     n_mc       = st.slider("Simulations", 200, 2000, 1000, 100)
-    run_mc_btn = st.button("▶  Lancer Monte Carlo", use_container_width=True)
+    run_mc_btn = st.button("▶  Lancer Monte Carlo", width="stretch")
 
     st.markdown("<div class='ec-divider'></div>", unsafe_allow_html=True)
     st.markdown(f"""<div style='text-align:center;font-size:0.7rem;color:{TEXT_DIM};line-height:1.8'>
@@ -788,7 +788,7 @@ with tab1:
         fig.update_layout(
             **_layout("Croissance MAU — 5 ans", BRAND, 330, y_title="Utilisateurs actifs", legend=_LEG_H),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with col_r:
         fig = go.Figure()
@@ -806,7 +806,7 @@ with tab1:
         fig.update_layout(
             **_layout("CA Annuel — 3 scénarios (M FCFA)", BRAND, 330, y_title="Millions FCFA", legend=_LEG_H, barmode="group"),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     # Tableau récap
     st.markdown("<div class='ec-divider'></div>", unsafe_allow_html=True)
@@ -825,7 +825,7 @@ with tab1:
             "Marge (M FCFA)":  f"{mg/1e6:.2f}",
             "Marge nette":     f"{mg/rev_an*100:.0f}%" if rev_an else "—",
         })
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
     st.markdown("<div class='ec-divider'></div>", unsafe_allow_html=True)
     fi1, fi2, fi3, fi4 = st.columns(4)
@@ -945,7 +945,7 @@ with tab2:
         fig.update_layout(
             **_layout("Revenus vs Coûts mensuels (M FCFA)", BRAND, 310, y_title="M FCFA", legend=_LEG_H),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with col_b:
         d    = ca["decomp_an1"]
@@ -970,7 +970,7 @@ with tab2:
             font=dict(size=16, color=BRAND),
             xref="paper", yref="paper",
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     # Cash flow cumulatif
     fig = go.Figure()
@@ -988,7 +988,7 @@ with tab2:
     fig.update_layout(
         **_layout("Trésorerie Cumulée depuis investissement (M FCFA)", BRAND, 260, y_title="M FCFA", legend=_LEG_H),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     st.markdown("<div class='ec-divider'></div>", unsafe_allow_html=True)
     col_c1, col_c2 = st.columns(2)
@@ -1010,7 +1010,7 @@ with tab2:
             **_layout("Coûts An 1 (K FCFA)", BRAND, 320, barmode="stack", legend=_leg4,
                       margin=dict(l=10, r=10, t=42, b=60)),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with col_c2:
         fig = go.Figure()
@@ -1025,7 +1025,7 @@ with tab2:
                       barmode="stack", legend=_leg7,
                       margin=dict(l=10, r=10, t=42, b=80)),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
 # ══════════════════════════════════════════════════════════════
 # TAB 3 — DONNÉES TERRAIN
@@ -1092,7 +1092,7 @@ with tab3:
             **_layout(height=220, showlegend=False, xaxis_range=[0,125],
                       margin=dict(l=10, r=50, t=10, b=10)),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
         if cli.get("freins"):
             fr = dict(list(cli["freins"].items())[:5])
@@ -1106,7 +1106,7 @@ with tab3:
                 **_layout("Freins principaux", BRAND, max(180, len(fr)*48),
                           showlegend=False, margin=dict(l=10, r=50, t=42, b=10)),
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
     with col_t2:
         st.markdown("<p class='ec-label'>Livreurs — terrain</p>",
@@ -1125,7 +1125,7 @@ with tab3:
             **_layout(height=220, showlegend=False, xaxis_range=[0,125],
                       margin=dict(l=10, r=50, t=10, b=10)),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
         st.markdown("<p class='ec-label'>Restaurants — terrain</p>",
                     unsafe_allow_html=True)
@@ -1142,7 +1142,7 @@ with tab3:
             **_layout(height=200, showlegend=False, xaxis_range=[0,125],
                       margin=dict(l=10, r=50, t=10, b=10)),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     # Offre Starter — info terrain
     st.markdown(f"""
@@ -1170,7 +1170,7 @@ with tab3:
                              "frais_livraison_moy_fcfa","point_fort","point_faible"]
                 if c in df_dakar.columns]
         if cols and not df_dakar.empty:
-            st.dataframe(df_dakar[cols], use_container_width=True, hide_index=True)
+            st.dataframe(df_dakar[cols], width="stretch", hide_index=True)
         # Note sur les acteurs hors marché Dakar
         st.markdown(f"""
         <div style="background:#f5f7ff;border-radius:8px;padding:10px 14px;
@@ -1205,7 +1205,7 @@ with tab4:
         fig.update_layout(
             **_layout("MAU — 3 scénarios (milliers)", BRAND, 330, y_title="MAU (000s)", legend=_LEG_H),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with col_s2:
         fig = go.Figure()
@@ -1222,7 +1222,7 @@ with tab4:
         fig.update_layout(
             **_layout("CA annuel — 3 scénarios (M FCFA)", BRAND, 330, y_title="M FCFA", legend=_LEG_H),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     st.markdown("<div class='ec-divider'></div>", unsafe_allow_html=True)
     rows_s = []
@@ -1236,7 +1236,7 @@ with tab4:
             "CA Central (M)": f"{ca['central'][f'an{an}']/1e6:.2f}",
             "CA Optim. (M)":  f"{ca['optimiste'][f'an{an}']/1e6:.2f}",
         })
-    st.dataframe(pd.DataFrame(rows_s), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows_s), width="stretch", hide_index=True)
 
     st.markdown("<div class='ec-divider'></div>", unsafe_allow_html=True)
     st.markdown("<p class='ec-label'>Décomposition CA An 1 — 6 flux nets E-cantine</p>",
@@ -1255,7 +1255,7 @@ with tab4:
                       "FCFA": f"{v:,.0f}",
                       "M FCFA": f"{v/1e6:.3f}",
                       "Part": f"{v/total_an1*100:.0f}%"})
-    st.dataframe(pd.DataFrame(drows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(drows), width="stretch", hide_index=True)
     st.markdown(f"""
     <div style="text-align:right;padding:10px 14px;background:#eff6ff;
                 border-radius:10px;margin-top:6px;border:1px solid #bfdbfe">
@@ -1294,7 +1294,7 @@ with tab5:
                 **_layout(f"Distribution CA An5 — {mc['n_simulations']} simulations",
                           BRAND, 310, x_title="CA An5 (M FCFA)", y_title="Fréquence", showlegend=False),
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
         with col_m2:
             fig = go.Figure()
@@ -1311,7 +1311,7 @@ with tab5:
                 **_layout(f"Distribution VAN — {mc['van']['pct_positive']:.0f}% positives",
                           BRAND, 310, x_title="VAN (M FCFA)", y_title="Fréquence", showlegend=False),
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
         mc1, mc2, mc3, mc4, mc5 = st.columns(5)
         mc1.metric("CA An5 · P10", f"{mc['ca5']['p10']/1e6:.0f}M FCFA")
@@ -1405,7 +1405,7 @@ with tab5:
                       x_title="Impact (%)", barmode="overlay",
                       legend=dict(bgcolor=_BG, font=dict(size=11), orientation="h", y=1.12)),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
         st.caption("Paramètre en tête = levier le plus fort sur le CA An3.")
 
     st.markdown("<div class='ec-divider'></div>", unsafe_allow_html=True)
@@ -1458,7 +1458,7 @@ with tab6:
             **_layout("Décomposition des charges mensuelles (M FCFA)", BRAND, 320,
                       y_title="M FCFA", legend=_LEG_H),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with col_ch2:
         st.markdown("<p class='ec-label'>Marge nette mensuelle</p>",
@@ -1480,7 +1480,7 @@ with tab6:
             **_layout("Marge nette mensuelle (%)", BRAND, 320,
                       y_title="%", showlegend=False),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     # Plan de trésorerie cumulatif
     st.markdown("<div class='ec-divider'></div>", unsafe_allow_html=True)
@@ -1520,7 +1520,7 @@ with tab6:
                               tickfont=dict(color=TEXT_DIM, size=10),
                               gridcolor="rgba(0,0,0,0)")),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # Tableaux annuels détaillés
     st.markdown("<div class='ec-divider'></div>", unsafe_allow_html=True)
@@ -1553,7 +1553,7 @@ with tab6:
             "Résultat net (M)":       f"{res_an/1e6:.2f}",
             "Marge nette":            f"{res_an/rev_an*100:.0f}%" if rev_an else "—",
         })
-    st.dataframe(pd.DataFrame(rows_ch), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows_ch), width="stretch", hide_index=True)
 
     st.markdown(f"""
     <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;
@@ -1611,7 +1611,7 @@ with tab7:
             **_layout("Commandes mensuelles simulées", BRAND, 290,
                       y_title="Commandes", showlegend=False),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
         # Interprétation commandes
         cmd_an1_total = sum(cmd_m[:12])
@@ -1650,7 +1650,7 @@ with tab7:
             **_layout("Livreurs nécessaires (simulation)", BRAND, 290,
                       y_title="Nb livreurs", showlegend=False),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
         # Interprétation livreurs
         liv_an1_max = max(n_liv_m[:12])
@@ -1699,7 +1699,7 @@ with tab7:
             **_layout("Restaurants partenaires (simulation)", BRAND, 290,
                       y_title="Nb restaurants", showlegend=False),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
         # Interprétation restaurants
         rest_an1 = max(n_rest_m[:12])
@@ -1738,7 +1738,7 @@ with tab7:
                 "Livreurs (pic)":      f"{max(n_liv_m[s:e]):,}",
                 "Restaurants (fin)":   f"{n_rest_m[e-1]:,}",
             })
-        st.dataframe(pd.DataFrame(rows_ops), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows_ops), width="stretch", hide_index=True)
 
         st.markdown(f"""
         <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;
