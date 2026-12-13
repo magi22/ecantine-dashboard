@@ -1037,7 +1037,7 @@ if __name__ == "__main__":
     if fin["delai_mois"]:
         ok("Délai récupération",    f"{fin['delai_mois']//12} ans {fin['delai_mois']%12} mois")
 
-    titre("Monte Carlo (500 simulations)")
+    titre(f"Monte Carlo ({mc['n_simulations']} simulations)")
     ok("CA An5 — P10",   f"{mc['ca5']['p10']/1e6:.1f}M FCFA")
     ok("CA An5 — médiane", f"{mc['ca5']['p50']/1e6:.1f}M FCFA")
     ok("CA An5 — P90",   f"{mc['ca5']['p90']/1e6:.1f}M FCFA")
