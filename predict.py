@@ -435,7 +435,8 @@ def compute_costs(mau_array, revenues, params=None):
         elif _an == 2: _sal_base = 8_200_000   # +50 livreurs + 2 recrutements
         elif _an == 3: _sal_base = 11_000_000  # expansion + 100 livreurs plafond
         else:          _sal_base = 13_500_000  # An4-5 stabilisation
-        salaires = _sal_base * 1.25
+        # Facteur d'incertitude Monte Carlo sur la masse salariale (p["salaires_base"] / sa valeur par défaut)
+        salaires = _sal_base * 1.25 * (p["salaires_base"] / DEFAULT_PARAMS["salaires_base"])
 
         # Marketing : % du CA + minimum fixe
         marketing = max(p["marketing_fixe"], rev_total * p["marketing_pct_rev"])
